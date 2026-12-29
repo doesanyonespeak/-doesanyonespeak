@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#0C2144">
   <meta name="description" content="Speak or type to translate between languages.">
   <title>does anyone speak…</title>
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="avatar.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <header class="masthead">
-    <h1>does anyone speak…</h1>
+    <h1><img src="banner.jpg" width="1536" height="512" alt="does anyone speak…"></h1>
     <p>a universal language translator</p>
   </header>
 
@@ -36,11 +36,13 @@
 
       <div class="speech-controls">
         <button id="speak" class="speak" type="button" data-active="false" aria-describedby="status">
+          <img src="avatar.png" width="1254" height="1254" alt="">
+          <span class="action">
           <svg viewBox="0 0 64 76" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round">
             <rect x="19" y="4" width="26" height="46" rx="13"/>
             <path d="M9 35v2a23 23 0 0 0 46 0v-2M32 60v12M19 72h26"/>
           </svg>
-          <span id="speak-label">Speak</span>
+          <span id="speak-label">Speak</span></span>
         </button>
         <div id="status" class="status" data-state="idle" role="status" aria-atomic="true">
           <span id="capture-title" class="capture-title">Auto-detect on</span>
