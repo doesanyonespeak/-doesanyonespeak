@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0C2144">
+  <meta name="description" content="Speak or type to translate between languages.">
+  <title>does anyone speak…</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <h1>does anyone speak…</h1>
+    <p>a universal language translator</p>
+  </header>
+
+  <main>
+    <section class="speech" aria-label="Speak to translate">
+      <div class="language-pair">
+        <label class="sr-only" for="source">Source language</label>
+        <select id="source">
+          <option value="es" selected>Spanish</option>
+        </select>
+        <button id="swap" class="swap" type="button" aria-label="Swap languages" disabled>
+          <svg viewBox="0 0 48 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12h40M12 5l-8 7 8 7M36 5l8 7-8 7"/>
+          </svg>
+        </button>
+        <label class="sr-only" for="target">Translation language</label>
+        <select id="target">
+          <option value="en" selected>English</option>
+        </select>
+      </div>
+
+      <div class="speech-controls">
+        <button id="speak" class="speak" type="button" data-active="false" aria-describedby="status">
+          <svg viewBox="0 0 64 76" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round">
+            <rect x="19" y="4" width="26" height="46" rx="13"/>
+            <path d="M9 35v2a23 23 0 0 0 46 0v-2M32 60v12M19 72h26"/>
+          </svg>
+          <span id="speak-label">Speak</span>
+        </button>
+        <div id="status" class="status" data-state="idle" role="status" aria-atomic="true">
+          <span id="capture-title" class="capture-title">Auto-detect on</span>
+          <span id="capture-hint"></span>
+        </div>
+        <div id="download" class="download" hidden>
+          <label id="download-label" for="progress">Preparing speech recognition…</label>
+          <progress id="progress" max="100"></progress>
+        </div>
+        <p id="notice" class="notice" role="alert" hidden></p>
+      </div>
+
+      <div class="card" role="group" aria-label="Spoken translation">
+        <div class="result-row">
+          <p id="speech-original-label" class="field-label">Original · Spanish</p>
+          <p id="speech-original" class="result-text" dir="auto" aria-labelledby="speech-original-label" data-placeholder="Your spoken words will appear here."></p>
+        </div>
+        <div class="result-row result-with-action">
+          <div>
+            <p id="speech-translation-label" class="field-label">Translation · English</p>
+            <p id="speech-translation" class="result-text" dir="auto" aria-live="polite" aria-labelledby="speech-translation-label" data-placeholder="Your translation will appear here."></p>
+          </div>
+          <button id="speak-aloud" class="button read" type="button" aria-label="Read aloud (spoken translation)" disabled>
+            <svg viewBox="0 0 32 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10h5l7-6v20l-7-6H3zM20 9a8 8 0 0 1 0 10m4-14a13 13 0 0 1 0 18"/>
+            </svg>
+            <span id="speech-aloud-label">Read aloud</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="typing" aria-labelledby="typing-title">
+      <h2 id="typing-title">Type to translate</h2>
+      <div class="card">
+        <form id="composer" class="result-row composer">
+          <label id="type-label" class="field-label" for="typed-text">Type in Spanish</label>
+          <div class="type-input">
+            <textarea id="typed-text" rows="1" maxlength="600" placeholder="Enter text" dir="auto" required></textarea>
+            <button id="translate" class="button" type="submit" disabled>Translate</button>
+          </div>
+          <p id="typed-status" class="typed-status" role="status" aria-atomic="true" hidden></p>
+          <p id="typed-notice" class="notice typed-notice" role="alert" hidden></p>
+        </form>
+        <div class="result-row result-with-action">
+          <div>
+            <p id="typed-translation-label" class="field-label">Translation · English</p>
+            <p id="typed-translation" class="result-text" dir="auto" aria-live="polite" aria-labelledby="typed-translation-label" data-placeholder="Your translation will appear here."></p>
+          </div>
+          <button id="typed-aloud" class="button read" type="button" aria-label="Read aloud (typed translation)" disabled>
+            <svg viewBox="0 0 32 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10h5l7-6v20l-7-6H3zM20 9a8 8 0 0 1 0 10m4-14a13 13 0 0 1 0 18"/>
+            </svg>
+            <span id="typed-aloud-label">Read aloud</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
